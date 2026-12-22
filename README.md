@@ -20,13 +20,27 @@ Install the **AppsOnAir React Native AppLink** package using `npm`:
 npm install appsonair-react-native-applink
 ```
 
-After installation, navigate to your iOS project directory and install the native dependencies using CocoaPods:
+New versions of the native AppsOnAir SDK are published to the
+[AppsOnAir specs repo](https://github.com/apps-on-air/cocoapods-specs), because CocoaPods Trunk
+became read-only on 2 December 2026. Add **both** `source` lines to the top of `ios/Podfile`
+(once a Podfile declares any `source`, CocoaPods stops adding Trunk on its own, and your other
+pods need it):
+
+```ruby
+source 'https://github.com/apps-on-air/cocoapods-specs.git'
+source 'https://cdn.cocoapods.org/'
+```
+
+Then navigate to your iOS project directory and install the native dependencies using CocoaPods:
 
 ```sh
 cd ios
-pod install
+pod install --repo-update
 cd ..
 ```
+
+If `pod install` fails with `could not find compatible versions for pod "AppsOnAir-AppLink"` or
+`Unable to find a specification for AppsOnAir-...`, the `source` lines are missing.
 
 ## Minimum Requirements
 

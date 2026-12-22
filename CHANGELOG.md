@@ -1,3 +1,13 @@
+## 2.2.0
+
+* Update native iOS dependency `AppsOnAir-AppLink` to 2.1.1
+* **Action required (iOS):** new native versions are published to the AppsOnAir CocoaPods specs repo, because CocoaPods Trunk is read-only since 2 December 2026. Add both lines to the top of your `ios/Podfile`, then run `pod install --repo-update`:
+
+  ```ruby
+  source 'https://github.com/apps-on-air/cocoapods-specs.git'
+  source 'https://cdn.cocoapods.org/'
+  ```
+
 ## 2.1.0
 
 * Introduced `getAppLinkInfo()` method.
